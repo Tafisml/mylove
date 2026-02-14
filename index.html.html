@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Hani 💖</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { 
+            background-color: #121212; 
+            background-image: radial-gradient(circle, #2c0211 0%, #000000 100%);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Georgia', serif; 
+            text-align: center; 
+            color: white;
+            overflow: hidden;
+        }
+
+        .container { padding: 20px; width: 90%; max-width: 500px; z-index: 2; }
+        
+        .gif-container img { 
+            max-width: 220px; 
+            border-radius: 20px; 
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
+            margin-bottom: 20px;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+            transition: 0.3s;
+        }
+
+        #yesBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+
+        .letter-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            animation: slideUp 1.2s ease-out;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .letter-text {
+            font-style: italic;
+            line-height: 1.6;
+            color: #ffb3c1;
+            font-size: 1.1rem;
+            margin: 0;
+            white-space: pre-line;
+        }
+
+        .letter-box::-webkit-scrollbar { width: 5px; }
+        .letter-box::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXJ3bmZ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Cute GIF">
+        </div>
+        <h1>Do you love me Hani? 🥰</h1>
+        <p style="color: #888;">~Sayem is only for you</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            const music = document.getElementById('romanticMusic');
+            music.volume = 0.7;
+            music.play().catch(e => console.log("Audio play failed"));
+
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+            
+            document.getElementById('mainContainer').innerHTML = `
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbn5vNXVpcnA1eXh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/iCVz2SSs1f9V6/giphy.gif" alt="Happy Love GIF">
+                </div>
+                <h1>I Love You Too! ❤️</h1>
+                
+                <div class="letter-box">
+                    <p class="letter-text">
+                        "My Hani, jaanu, bou, jaan pakhi,
+
+                        Tumi amar jiboner shob cheye boro happiness. 
+                        jaanu tmi amr life ar best person 😍
+                        Jaanu i love you
+                        tmi kono tension koiro na, sayem sara jibon hani r pashe e ache,
+                        and tmi amr first love, ami morleo ami tomake charbo na, jaanu tmi onk valo akta meye 
+                        ami tmke kono kosto e dibo na, I promised and trust me, and i trust u.
+
+                        Your Love (Your Future Husband😁),
+                        Sayem Haq"
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
